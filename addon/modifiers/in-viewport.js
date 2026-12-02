@@ -1,6 +1,6 @@
 import { assert } from '@ember/debug';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { getOwner } from '@ember/application';
 import { DEBUG } from '@glimmer/env';
 import Modifier from 'ember-modifier';
 import deepEqual from 'fast-deep-equal';
@@ -13,7 +13,9 @@ let modifier;
 
 if (macroCondition(dependencySatisfies('ember-modifier', '>=3.2.0 || 4.x'))) {
   modifier = class InViewportModifier extends Modifier {
-    @service inViewport;
+    get inViewport() {
+      return getOwner(this).lookup('service:in-viewport');
+    }
 
     name = 'in-viewport';
 
@@ -97,7 +99,9 @@ if (macroCondition(dependencySatisfies('ember-modifier', '>=3.2.0 || 4.x'))) {
   };
 } else {
   modifier = class InViewportModifier extends Modifier {
-    @service inViewport;
+    get inViewport() {
+      return getOwner(this).lookup('service:in-viewport');
+    }
 
     name = 'in-viewport';
 
