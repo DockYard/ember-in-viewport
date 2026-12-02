@@ -14,7 +14,11 @@ let modifier;
 if (macroCondition(dependencySatisfies('ember-modifier', '>=3.2.0 || 4.x'))) {
   modifier = class InViewportModifier extends Modifier {
     get inViewport() {
-      return getOwner(this).lookup('service:in-viewport');
+      if (!this._inViewport) {
+        this._inViewport = getOwner(this).lookup('service:in-viewport');
+      }
+
+      return this._inViewport;
     }
 
     name = 'in-viewport';
@@ -100,7 +104,11 @@ if (macroCondition(dependencySatisfies('ember-modifier', '>=3.2.0 || 4.x'))) {
 } else {
   modifier = class InViewportModifier extends Modifier {
     get inViewport() {
-      return getOwner(this).lookup('service:in-viewport');
+      if (!this._inViewport) {
+        this._inViewport = getOwner(this).lookup('service:in-viewport');
+      }
+
+      return this._inViewport;
     }
 
     name = 'in-viewport';
