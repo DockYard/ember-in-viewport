@@ -32,7 +32,8 @@ export default class InViewportModifier extends Modifier {
 
     if (!this.didSetup) {
       this.setupWatcher(element);
-      registerDestructor(() => this.destroyWatcher(element));
+      registerDestructor(this, () => this.destroyWatcher(element));
+      this.didSetup = true;
     } else if (this.hasStaleOptions) {
       this.destroyWatcher(element);
       this.setupWatcher(element);

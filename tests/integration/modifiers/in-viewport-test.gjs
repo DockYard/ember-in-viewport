@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { hash } from '@ember/helper';
+import { tracked } from '@glimmer/tracking';
 import { render, scrollTo, settled, waitUntil } from '@ember/test-helpers';
 import inViewport from '#src/modifiers/in-viewport.js';
 import { List } from '../../helpers/list.js';
@@ -170,5 +171,113 @@ module('Integration | Modifier | in-viewport', function (hooks) {
     });
     await settled();
     assert.dom('.item').exists({ count: 20 });
+  });
+
+  module('lifecycle', function (hooks) {
+    hooks.beforeEach(function () {
+      const service = this.owner.lookup('service:in-viewport');
+      this.watched = [];
+      this.unwatched = [];
+      const watchElement = service.watchElement;
+      const stopWatching = service.stopWatching;
+      service.watchElement = (element, ...rest) => {
+        this.watched.push(element);
+        return watchElement.call(service, element, ...rest);
+      };
+      service.stopWatching = (element) => {
+        this.unwatched.push(element);
+        return stopWatching.call(service, element);
+      };
+    });
+
+    test('it stops watching the element when it is removed', async function (assert) {
+      class State {
+        @tracked isShown = true;
+      }
+      const state = new State();
+      const onEnter = () => {};
+
+      await render(
+        <template>
+          {{#if state.isShown}}
+            <div
+              class="sentinel"
+              {{inViewport onEnter=onEnter viewportSpy=true}}
+            ></div>
+          {{/if}}
+        </template>,
+      );
+
+      const element = document.querySelector('.sentinel');
+      assert.deepEqual(this.unwatched, []);
+
+      state.isShown = false;
+      await settled();
+
+      assert.deepEqual(this.unwatched, [element]);
+    });
+
+    test('it keeps the watcher when only a callback changes', async function (assert) {
+      class State {
+        @tracked onEnter = () => assert.step('first callback');
+      }
+      const state = new State();
+
+      await render(
+        <template>
+          <div class="infinity-container">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div
+              class="sentinel"
+              {{inViewport onEnter=state.onEnter viewportSpy=true}}
+            ></div>
+          </div>
+        </template>,
+      );
+
+      let hasEntered = false;
+      state.onEnter = () => {
+        hasEntered = true;
+        assert.step('second callback');
+      };
+      await settled();
+
+      document.querySelector('.sentinel').scrollIntoView(false);
+      await waitUntil(() => hasEntered);
+
+      assert.strictEqual(this.watched.length, 1, 'watched once');
+      assert.deepEqual(this.unwatched, [], 'never unwatched');
+      assert.verifySteps(['second callback']);
+    });
+
+    test('it watches again when the options change', async function (assert) {
+      class State {
+        @tracked bottom = 0;
+      }
+      const state = new State();
+      const onEnter = () => {};
+
+      await render(
+        <template>
+          <div
+            class="sentinel"
+            {{inViewport
+              onEnter=onEnter
+              viewportSpy=true
+              viewportTolerance=(hash bottom=state.bottom)
+            }}
+          ></div>
+        </template>,
+      );
+
+      const element = document.querySelector('.sentinel');
+      state.bottom = 100;
+      await settled();
+
+      assert.deepEqual(this.watched, [element, element]);
+      assert.deepEqual(this.unwatched, [element]);
+    });
   });
 });
