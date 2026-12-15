@@ -49,7 +49,7 @@ pnpm add ember-in-viewport
 - Ember.js v4.12 or above
 - Embroider or ember-auto-import v2
 
-This is a [v2 addon](https://rfcs.emberjs.com/id/0507-embroider-v2-package-format/). Apps that merge addons' app trees (classic and Embroider builds) get the `{{in-viewport}}` modifier, the `in-viewport` service and the `viewport-config` initializer as before. In apps that don't, such as ones using a strict resolver, register `ember-in-viewport/services/in-viewport` as `service:in-viewport` and import the modifier directly:
+This is a [v2 addon](https://rfcs.emberjs.com/id/0507-embroider-v2-package-format/). Apps that merge addons' app trees (classic and Embroider builds) get the `{{in-viewport}}` modifier, the `in-viewport` service and the `viewport-config` initializer as before. In apps that don't, such as ones using a strict resolver, import the modifier directly. It registers the service as `service:in-viewport` if the app hasn't:
 
 ```gjs
 import inViewport from 'ember-in-viewport/modifiers/in-viewport';

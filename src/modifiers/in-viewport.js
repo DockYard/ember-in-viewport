@@ -5,6 +5,7 @@ import Modifier from 'ember-modifier';
 import deepEqual from 'fast-deep-equal';
 import { registerDestructor } from '@ember/destroyable';
 import { isDevelopingApp, macroCondition } from '@embroider/macros';
+import InViewportService from '../services/in-viewport.js';
 
 const WATCHED_ELEMENTS = macroCondition(isDevelopingApp())
   ? new WeakSet()
@@ -18,7 +19,15 @@ export default class InViewportModifier extends Modifier {
 
   get inViewport() {
     if (!this._inViewport) {
-      this._inViewport = getOwner(this).lookup('service:in-viewport');
+      const owner = getOwner(this);
+
+      // Apps that don't merge the addon's app tree, like ones with a strict
+      // resolver, have no `service:in-viewport` unless they register it.
+      if (!owner.factoryFor('service:in-viewport')) {
+        owner.register('service:in-viewport', InViewportService);
+      }
+
+      this._inViewport = owner.lookup('service:in-viewport');
     }
 
     return this._inViewport;

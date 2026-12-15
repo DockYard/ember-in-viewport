@@ -3,6 +3,7 @@ import { setupRenderingTest } from 'ember-qunit';
 import { hash } from '@ember/helper';
 import { render, waitFor, waitUntil } from '@ember/test-helpers';
 import { modifier } from 'ember-modifier';
+import InViewportService from '#src/services/in-viewport.js';
 import WatchedElement from '../../helpers/watched-element.gjs';
 import { List } from '../../helpers/list.js';
 
@@ -10,6 +11,7 @@ module('Integration | Service | in-viewport', function (hooks) {
   setupRenderingTest(hooks);
 
   hooks.beforeEach(function () {
+    this.owner.register('service:in-viewport', InViewportService);
     document.getElementById('ember-testing-container').scrollTop = 0;
   });
 

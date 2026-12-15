@@ -5,7 +5,6 @@ import { setApplication } from '@ember/test-helpers';
 import { setup } from 'qunit-dom';
 import { start as qunitStart, setupEmberOnerrorValidation } from 'ember-qunit';
 import { setTesting } from '@embroider/macros';
-import InViewportService from '#src/services/in-viewport.js';
 import viewportConfigInitializer from '#src/initializers/viewport-config.js';
 import './styles.css';
 
@@ -18,7 +17,6 @@ class TestApp extends EmberApp {
   modules = {
     './router': Router,
     './config/environment': {},
-    './services/in-viewport': InViewportService,
   };
 }
 

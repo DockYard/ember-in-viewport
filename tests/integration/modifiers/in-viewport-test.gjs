@@ -4,6 +4,7 @@ import { hash } from '@ember/helper';
 import { tracked } from '@glimmer/tracking';
 import { render, scrollTo, settled, waitUntil } from '@ember/test-helpers';
 import inViewport from '#src/modifiers/in-viewport.js';
+import InViewportService from '#src/services/in-viewport.js';
 import { List } from '../../helpers/list.js';
 
 module('Integration | Modifier | in-viewport', function (hooks) {
@@ -139,6 +140,7 @@ module('Integration | Modifier | in-viewport', function (hooks) {
   });
 
   test('it works with the requestAnimationFrame fallback', async function (assert) {
+    this.owner.register('service:in-viewport', InViewportService);
     this.owner.lookup('service:in-viewport').viewportUseIntersectionObserver =
       false;
     const list = new List();
@@ -175,6 +177,7 @@ module('Integration | Modifier | in-viewport', function (hooks) {
 
   module('lifecycle', function (hooks) {
     hooks.beforeEach(function () {
+      this.owner.register('service:in-viewport', InViewportService);
       const service = this.owner.lookup('service:in-viewport');
       this.watched = [];
       this.unwatched = [];
@@ -279,5 +282,40 @@ module('Integration | Modifier | in-viewport', function (hooks) {
       assert.deepEqual(this.watched, [element, element]);
       assert.deepEqual(this.unwatched, [element]);
     });
+  });
+
+  test('it registers the service when the app has not', async function (assert) {
+    assert.notOk(this.owner.factoryFor('service:in-viewport'));
+    let hasEntered = false;
+    const onEnter = () => (hasEntered = true);
+
+    await render(
+      <template>
+        <div class="sentinel" {{inViewport onEnter=onEnter}}></div>
+      </template>,
+    );
+    await waitUntil(() => hasEntered);
+
+    assert.ok(
+      this.owner.lookup('service:in-viewport') instanceof InViewportService,
+    );
+  });
+
+  test("it uses the app's service when the app registers one", async function (assert) {
+    class AppInViewportService extends InViewportService {}
+    this.owner.register('service:in-viewport', AppInViewportService);
+    let hasEntered = false;
+    const onEnter = () => (hasEntered = true);
+
+    await render(
+      <template>
+        <div class="sentinel" {{inViewport onEnter=onEnter}}></div>
+      </template>,
+    );
+    await waitUntil(() => hasEntered);
+
+    assert.ok(
+      this.owner.lookup('service:in-viewport') instanceof AppInViewportService,
+    );
   });
 });
