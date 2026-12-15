@@ -1,4 +1,4 @@
-import isInViewport from 'ember-in-viewport/utils/is-in-viewport';
+import isInViewport from '#src/utils/is-in-viewport.js';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 

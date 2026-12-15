@@ -1,0 +1,27 @@
+/**
+* See: https://vite.dev/guide/features.html#css
+*      for features beyond normal CSS that are available to you.
+*
+* This CSS is meant for the demo-app only, and will not be included in the published assets for this library.
+*/
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.item {
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  background: #f2f2f2;
+}
+
+.sentinel {
+  padding: 1rem;
+  color: #666;
+}

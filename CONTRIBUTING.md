@@ -47,14 +47,25 @@ issue's number to the description of your pull-request.
 
 ## Installation
 
-First clone this repository:
+- `git clone https://github.com/DockYard/ember-in-viewport.git`
+- `cd ember-in-viewport`
+- `pnpm install`
 
-```sh
-git clone https://github.com/DockYard/ember-in-viewport.git
-```
+## Linting
 
-<!-- Add further details on how to install the project here -->
+- `pnpm lint`
+- `pnpm lint:fix`
+
+## Building the addon
+
+- `pnpm build`
 
 ## Running tests
 
-<!-- Tell the user how to run the tests of your project -->
+- `pnpm test` – Runs the test suite on the current Ember version
+- `pnpm dlx @embroider/try list` – Lists the scenarios for other Ember versions; CI runs each of them
+
+## Running the demo app
+
+- `pnpm start`
+- Visit the URL Vite prints.

@@ -1,0 +1,60 @@
+.watched {
+  display: inline-block;
+  width: 300px;
+  background-color: black;
+}
+
+.watched.active {
+  background-color: red;
+}
+
+.watched.top {
+  margin-bottom: 300px;
+}
+
+.far-below {
+  margin-top: 1500px;
+}
+
+.item {
+  height: 250px;
+}
+
+.infinity-container {
+  border: 1px solid black;
+  height: 500px;
+  width: 70%;
+  overflow: scroll;
+}
+
+.sentinel {
+  height: 10px;
+  width: 100px;
+  min-height: 1px;
+  background-color: red;
+}
+
+.horizontal-list {
+  height: 200px;
+  overflow: scroll;
+}
+
+.horizontal-list ul {
+  display: flex;
+}
+
+.horizontal-list .item {
+  flex: 0 0 200px;
+}
+
+.callbacks-wrapper {
+  height: 210px;
+  max-height: 210px;
+  border: 1px solid red;
+  overflow-y: scroll;
+}
+
+.callbacks-item {
+  min-height: 100px;
+  border: 1px solid blue;
+}
