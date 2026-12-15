@@ -1,4 +1,4 @@
-import checkScrollDirection from 'ember-in-viewport/utils/check-scroll-direction';
+import checkScrollDirection from '#src/utils/check-scroll-direction.js';
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 

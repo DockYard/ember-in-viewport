@@ -15,8 +15,7 @@ This Ember addon adds a simple, highly performant Service or modifier to your ap
 We utilize pooling techniques to reuse Intersection Observers and rAF observers in order to make your app as performant as possible and do as little works as possible.
 
 ## Demo or examples
-- Lazy loading responsive images (see `dummy-artwork` for an example artwork component).  Visit `http://localhost:4200/infinity-modifier` to see it in action
-- Dummy app (`ember serve`): https://github.com/DockYard/ember-in-viewport/tree/master/tests/dummy
+- Demo app (`pnpm start`): https://github.com/DockYard/ember-in-viewport/tree/master/demo-app
 - Use with Ember [Modifiers](#modifiers) and [@ember/render-modifiers](https://github.com/emberjs/ember-render-modifiers)
 - Use with [Native Classes](#classes)
 - [ember-infinity](https://github.com/ember-infinity/ember-infinity)
@@ -34,9 +33,7 @@ We utilize pooling techniques to reuse Intersection Observers and rAF observers 
     + [Modifiers](#modifiers)
   * [**IntersectionObserver**'s Browser Support](#intersectionobservers-browser-supportscrollableArea)
     + [Out of the box](#out-of-the-box)
-  * [Running](#running)
-  * [Running Tests](#running-tests)
-  * [Building](#building)
+  * [Contributing](#contributing)
   * [Legal](#legal)
 
 
@@ -44,7 +41,22 @@ We utilize pooling techniques to reuse Intersection Observers and rAF observers 
 # Installation
 
 ```
-ember install ember-in-viewport
+pnpm add ember-in-viewport
+```
+
+## Compatibility
+
+- Ember.js v4.12 or above
+- Embroider or ember-auto-import v2
+
+This is a [v2 addon](https://rfcs.emberjs.com/id/0507-embroider-v2-package-format/). Apps that merge addons' app trees (classic and Embroider builds) get the `{{in-viewport}}` modifier, the `in-viewport` service and the `viewport-config` initializer as before. In apps that don't, such as ones using a strict resolver, import the modifier directly. It registers the service as `service:in-viewport` if the app hasn't:
+
+```gjs
+import inViewport from 'ember-in-viewport/modifiers/in-viewport';
+
+<template>
+  <div {{inViewport onEnter=@loadMore viewportSpy=true}}></div>
+</template>
 ```
 
 ## Usage
@@ -53,7 +65,7 @@ Usage is simple. First, inject the service to your component and start "watching
 ```js
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class MyClass extends Component {
   @service inViewport
@@ -97,7 +109,7 @@ To use with the service based approach, simply pass in the options to `watchElem
 
 ```js
 import Component from '@glimmer/component';
-import { inject as service }  from '@ember/service';
+import { service } from '@ember/service';
 
 export default class MyClass extends Component {
   @service inViewport
@@ -178,7 +190,7 @@ Note - This is in lieu of a `did-enter-viewport` modifier, which we plan on addi
 ```js
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
-import { inject as service } from '@ember/service';
+import { service } from '@ember/service';
 
 export default class MyClass extends Component {
   @service inViewport
@@ -304,21 +316,9 @@ Options as the second argument to `inViewport.watchElement` include:
 * [1] [Reportedly available](https://www.chromestatus.com/features/5695342691483648), it didn't trigger the events on initial load and lacks `isIntersecting` until later versions.
 * [2] This feature was implemented in Gecko 53.0 (Firefox 53.0 / Thunderbird 53.0 / SeaMonkey 2.50) behind the preference `dom.IntersectionObserver.enabled`.
 
-## Running
+## Contributing
 
-* `ember serve`
-* Visit your app at http://localhost:4200.
-
-## Running Tests
-
-* `ember test`
-* `ember test --serve`
-
-## Building
-
-* `ember build`
-
-For more information on using ember-cli, visit [http://www.ember-cli.com/](http://www.ember-cli.com/).
+See the [Contributing](CONTRIBUTING.md) guide for details.
 
 ## Legal
 

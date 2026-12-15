@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import ObserverAdmin from 'ember-in-viewport/-private/observer-admin';
+import ObserverAdmin from '#src/-private/observer-admin.js';
 
 module('Unit Class | -observer-admin', function (hooks) {
   setupTest(hooks);
@@ -33,7 +33,7 @@ module('Unit Class | -observer-admin', function (hooks) {
       root,
       observerOptions,
       () => {},
-      () => {}
+      () => {},
     );
     assert.ok(true);
   });
